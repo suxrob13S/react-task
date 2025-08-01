@@ -1,24 +1,43 @@
-import logo from './logo.svg';
-import './App.css';
+import { useEffect, useState } from "react";
 
 function App() {
+
+  const [activelist, setactivelist] = useState(false)
+  const [adder, setadder] = useState([])
+  const [name, setName] = useState([])
+  const [refersh, setRefresh] = useState();
+
+  function addList() {
+    adder.push(name)
+    setadder(adder)
+
+    setRefresh(d => !d)
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <button className="todo-btn" onClick={() => setactivelist(true)} >ToDoList</button>
+
+      {
+
+        activelist ? <div className="List-div" >
+          <input className="input" onChange={(e) => setName(e.target.value)} placeholder="Enter the rountine" />
+          <button className="btn" onClick={() => addList()}>Add</button>
+        </div> : <></>
+      }
+      <div className={adder.length ? "a" : ""} >      {
+        adder.map((item, index) => {
+          return (
+
+
+            <li className="b" key={index}>{item}</li>
+
+          )
+        })
+      } </div>
+
+    </>
+
   );
 }
 
